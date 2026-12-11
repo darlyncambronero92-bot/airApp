@@ -1,5 +1,3 @@
-
-cat << 'EOF' > app/src/main/java/com/example/airapp/data/local/dao/CustomerDao.kt
 package com.example.airapp.data.local.dao
 
 import androidx.room3.Dao
@@ -35,4 +33,3 @@ interface CustomerDao {
     @Query("SELECT * FROM customers WHERE isActive = 0 ORDER BY name")
     suspend fun getInactive(): List<CustomerEntity>
 }
-EOF
