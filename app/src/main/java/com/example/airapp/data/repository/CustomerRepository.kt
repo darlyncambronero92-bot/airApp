@@ -12,6 +12,10 @@ class CustomerRepository(private val customerDao: CustomerDao) {
         customerDao.update(customer)
     }
 
+    suspend fun delete(customer: CustomerEntity) {
+        customerDao.delete(customer)
+    }
+
     suspend fun getAllCustomers(): List<CustomerEntity> {
         return customerDao.getAll()
     }

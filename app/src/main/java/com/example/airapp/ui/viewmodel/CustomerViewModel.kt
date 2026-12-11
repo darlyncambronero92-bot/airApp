@@ -138,4 +138,13 @@ class CustomerViewModel(private val customerRepository: CustomerRepository) : Vi
             loadCustomers()
         }
     }
+
+    fun deleteCustomer(customer: CustomerEntity) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                customerRepository.delete(customer)
+            }
+            loadCustomers()
+        }
+    }
 }

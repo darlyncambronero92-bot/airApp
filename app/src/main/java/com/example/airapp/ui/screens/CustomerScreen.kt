@@ -39,6 +39,7 @@ fun CustomerRoute(
         onCreateClick = { viewModel.openCreateDialog() },
         onEditClick = { viewModel.openEditDialog(it) },
         onToggleActiveClick = { viewModel.toggleCustomerActive(it) },
+        onDeleteClick = { viewModel.deleteCustomer(it) },
         onDismissDialog = { viewModel.closeDialog() },
         onNameChange = { viewModel.onNameChange(it) },
         onPhoneChange = { viewModel.onPhoneChange(it) },
@@ -60,6 +61,7 @@ fun CustomerScreen(
     onCreateClick: () -> Unit,
     onEditClick: (CustomerEntity) -> Unit,
     onToggleActiveClick: (CustomerEntity) -> Unit,
+    onDeleteClick: (CustomerEntity) -> Unit,
     onDismissDialog: () -> Unit,
     onNameChange: (String) -> Unit,
     onPhoneChange: (String) -> Unit,
@@ -125,7 +127,8 @@ fun CustomerScreen(
                     CustomerCard(
                         customer = customer,
                         onEditClick = { onEditClick(customer) },
-                        onToggleActiveClick = { onToggleActiveClick(customer) }
+                        onToggleActiveClick = { onToggleActiveClick(customer) },
+                        onDeleteClick = { onDeleteClick(customer) }
                     )
                 }
             }
@@ -197,7 +200,8 @@ fun CustomerScreen(
 fun CustomerCard(
     customer: CustomerEntity,
     onEditClick: () -> Unit,
-    onToggleActiveClick: () -> Unit
+    onToggleActiveClick: () -> Unit,
+    onDeleteClick: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -244,6 +248,10 @@ fun CustomerCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 TextButton(onClick = onToggleActiveClick) {
                     Text(if (customer.isActive) "Desactivar" else "Reactivar")
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                TextButton(onClick = onDeleteClick) {
+                    Text("Eliminar", color = MaterialTheme.colorScheme.error)
                 }
             }
         }
